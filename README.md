@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" width="100%"></p>
+
 # Time Series Forecasting with Prophet
 
 Forecasting daily time series with Facebook Prophet, evaluated on a held-out final year against a seasonal-naive baseline.
