@@ -16,6 +16,21 @@ A forecast is only meaningful next to a baseline. This project holds out the **l
 
 ---
 
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[daily CSV] --> B[parse dates · daily frequency<br/>interpolate missing days]
+    B --> C{holdout<br/>last 365 days}
+    C -->|train| P[Prophet<br/>trend + yearly + weekly]
+    C -->|train| N[seasonal naive<br/>same day last year]
+    P & N --> E[MAE · RMSE on holdout]
+    B --> F[refit on all data] --> G[(365-day forecast<br/>forecast.png · components.png)]
+    style C fill:#6a3fb5,color:#fff
+```
+
+---
+
 ## Project Structure
 
 ```
